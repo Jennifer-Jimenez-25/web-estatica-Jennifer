@@ -1,0 +1,457 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5efe7;
+    color: #2b1d14;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+header {
+    background: #2b1d14;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.3s ease;
+}
+
+.navbar {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d87a2f;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #d87a2f;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.activo {
+    color: #f1b37a;
+}
+
+nav a:hover::after,
+nav a.activo::after {
+    width: 100%;
+}
+
+.hero {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-home {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Latte%20coffee.jpg");
+}
+
+.hero-variedades {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Cappuccino.jpg");
+}
+
+.hero-paises {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Coffee%20plantation%20in%20Brazil.jpg");
+}
+
+.hero-contenido {
+    max-width: 820px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.7rem);
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    margin-bottom: 26px;
+}
+
+.boton {
+    display: inline-block;
+    background: #d87a2f;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+    box-shadow: 0 6px 14px rgba(216, 122, 47, 0.25);
+}
+
+.boton:hover {
+    background: #ba6521;
+    transform: translateY(-2px);
+}
+
+.seccion {
+    width: min(1200px, 92%);
+    margin: 70px auto;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.titulo-seccion {
+    text-align: center;
+    font-size: 2.1rem;
+    margin-bottom: 16px;
+    color: #2b1d14;
+    transition: color 0.3s ease;
+}
+
+.subtitulo {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 40px;
+    color: #5f4a3c;
+    font-size: 1.05rem;
+    transition: color 0.3s ease;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.tarjeta-contenido {
+    padding: 22px;
+}
+
+.tarjeta h3 {
+    margin-bottom: 10px;
+    color: #8f4b17;
+    font-size: 1.35rem;
+    transition: color 0.3s ease;
+}
+
+.tarjeta p {
+    color: #5b4c42;
+    transition: color 0.3s ease;
+}
+
+.bloque-texto {
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bloque-texto p+p {
+    margin-top: 12px;
+}
+
+.lista {
+    margin-top: 16px;
+    padding-left: 18px;
+    color: #5b4c42;
+    transition: color 0.3s ease;
+}
+
+.lista li+li {
+    margin-top: 8px;
+}
+
+.franja {
+    background: #2b1d14;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.franja p {
+    width: min(900px, 92%);
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+footer {
+    background: #1d140f;
+    color: white;
+    text-align: center;
+    padding: 28px 20px;
+    border-top: 4px solid #d87a2f;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+footer p {
+    color: #f2e7db;
+    transition: color 0.3s ease;
+}
+
+/* BOTÓN MODO OSCURO */
+.boton-tema {
+    background: #6f4e37;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-tema:hover {
+    background: #8a6247;
+    transform: translateY(-2px);
+}
+
+/* MODO OSCURO */
+body.oscuro {
+    background-color: #1e1e1e;
+    color: #f5f5f5;
+}
+
+body.oscuro header {
+    background-color: #111111;
+}
+
+body.oscuro .titulo-seccion {
+    color: #f5f5f5;
+}
+
+body.oscuro .subtitulo {
+    color: #d0d0d0;
+}
+
+body.oscuro .tarjeta,
+body.oscuro .bloque-texto {
+    background-color: #2b2b2b;
+    color: #f5f5f5;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+body.oscuro .tarjeta h3 {
+    color: #f1b37a;
+}
+
+body.oscuro .tarjeta p,
+body.oscuro .bloque-texto p,
+body.oscuro .lista {
+    color: #d8d8d8;
+}
+
+body.oscuro .franja {
+    background-color: #111111;
+    color: #f5f5f5;
+}
+
+body.oscuro footer {
+    background-color: #0d0d0d;
+}
+
+body.oscuro footer p {
+    color: #f5f5f5;
+}
+
+body.oscuro .boton-tema {
+    background: #d87a2f;
+    color: white;
+}
+
+body.oscuro .boton {
+    background: #a85a1f;
+}
+
+body.oscuro .boton:hover {
+    background: #c56a24;
+}
+
+body.oscuro nav a {
+    color: #f5f5f5;
+}
+
+body.oscuro nav a:hover,
+body.oscuro nav a.activo {
+    color: #f1b37a;
+}
+
+body.oscuro .logo {
+    color: white;
+}
+
+body.oscuro .logo span {
+    color: #f1b37a;
+}
+
+.tarjeta-dato {
+    background-color: #f5f0ea;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 30px auto;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-dato:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta-dato h3 {
+    margin-bottom: 10px;
+    color: #4b2e2e;
+}
+
+.tarjeta-dato p {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+#datoBtn {
+    background-color: #6b4f4f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#datoTexto {
+    margin-top: 15px;
+    font-style: italic;
+}
+
+body.oscuro .tarjeta-dato {
+    background-color: #2b2b2b;
+    color: #f5f5f5;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+/*TARJETA EN OSCURO*/
+body.oscuro .tarjeta-dato h3 {
+    color: #f1b37a;
+}
+
+body.oscuro .tarjeta-dato p {
+    color: #d8d8d8;
+}
+
+body.oscuro #datoBtn {
+    background-color: #a85a1f;
+    color: white;
+}
+
+body.oscuro #datoBtn:hover {
+    background-color: #c56a24;
+}
+
+body.oscuro #datoTexto {
+    color: #f1b37a;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .titulo-seccion {
+        font-size: 1.8rem;
+    }
+
+  }
